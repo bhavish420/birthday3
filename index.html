@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Rasmalai’s Birthday 💖</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+margin:0;
+font-family:'Poppins','Segoe UI',sans-serif;
+background:linear-gradient(135deg,#ffffff,#ffd6e8,#ff9acb);
+overflow-x:hidden;
+text-align:center;
+color:#4a0033;
+}
+
+/* pages */
+.page{
+display:none;
+padding:50px 20px;
+animation:fade 0.8s ease;
+min-height:100vh;
+}
+
+.page.active{display:block;}
+
+@keyframes fade{
+from{opacity:0;transform:translateY(30px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+/* buttons */
+button{
+padding:14px 34px;
+border:none;
+border-radius:30px;
+background:linear-gradient(135deg,#ff5fa2,#ff2f78);
+color:white;
+font-size:17px;
+cursor:pointer;
+margin-top:25px;
+transition:0.3s;
+box-shadow:0 8px 20px rgba(255,0,90,0.3);
+}
+button:hover{transform:scale(1.05)}
+
+input{
+padding:14px;
+border-radius:30px;
+border:none;
+text-align:center;
+font-size:17px;
+width:220px;
+}
+
+/* wedding image */
+.wedding{
+max-width:300px;
+width:90%;
+border-radius:18px;
+margin:20px 0;
+box-shadow:0 15px 30px rgba(0,0,0,0.25);
+}
+
+/* avatars */
+.avatars{
+display:flex;
+justify-content:space-between;
+align-items:center;
+max-width:320px;
+margin:40px auto;
+position:relative;
+}
+
+.avatar-img{
+width:90px;
+height:90px;
+border-radius:50%;
+object-fit:cover;
+transition:0.4s ease;
+box-shadow:0 8px 20px rgba(0,0,0,0.25);
+}
+
+/* celebration */
+.confetti{
+position:fixed;
+width:8px;
+height:14px;
+top:-20px;
+animation:fall linear forwards;
+opacity:0.9;
+}
+
+@keyframes fall{
+to{transform:translateY(110vh) rotate(360deg)}
+}
+
+.firework{
+position:fixed;
+font-size:30px;
+animation:boom 1.5s ease forwards;
+}
+
+@keyframes boom{
+0%{transform:scale(0);opacity:1}
+60%{transform:scale(1.8);opacity:1}
+100%{transform:scale(2.5);opacity:0}
+}
+
+/* glow */
+.glow{
+animation:glow 1s infinite alternate;
+}
+
+@keyframes glow{
+from{box-shadow:0 0 15px #ff5fa2}
+to{box-shadow:0 0 30px #ff2f78}
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 HAPPY BIRTHDAY MUSIC -->
+<audio id="music" preload="auto">
+<source src="https://cdn.pixabay.com/audio/2023/03/13/audio_6c0c8f1b16.mp3">
+</audio>
+
+
+<!-- LOCK -->
+<div id="lock" class="page active">
+<h1>🔐 Enter Our Special Date</h1>
+<input id="pass" type="password" placeholder="DD-MM 💕">
+<br>
+<button onclick="unlock()">Unlock ❤️</button>
+<p id="msg"></p>
+</div>
+
+<!-- PAGE 1 -->
+<div id="page1" class="page">
+<h1>🎂 Happy Birthday Rasmalai ❤️</h1>
+<p>
+Aaj wo din hai jab meri zindagi ko  
+sabse khoobsurat gift mila – tum 💖Arey mtlb tum aayi na 
+</p>
+<button onclick="showPage('page2')">Next ➜</button>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="page">
+<h2>💌 From Your Love</h2>
+<p>
+Happy birthday gudiya ❤️<br>
+Tum meri sabse badi kamayi ho 💞<br>
+You are my heart baby 🐥<br><br>
+Main tumse ladta hoon par sabse zyada pyaar bhi karta hoon  
+kyunki mujhe dar lagta hai tum mujhe chhod na do 😭<br><br>
+Baby I love you so much 💖
+</p>
+<button onclick="showPage('page3')">Next ➜</button>
+</div>
+
+<!-- PAGE 3 -->
+<div id="page3" class="page">
+<h2>💍 Our Dream</h2>
+<img class="wedding" src="https://iili.io/f85NIe4.jpg">
+<p>Ek din ye sapna bhi pura hoga ❤️</p>
+<button onclick="showPage('page4')">Next ➜</button>
+</div>
+
+<!-- PAGE 4 -->
+<div id="page4" class="page">
+<h2>💞 Close The Distance</h2>
+
+<div class="avatars">
+<img id="boy" class="avatar-img" src="https://iili.io/f85WxEb.jpg">
+<img id="girl" class="avatar-img" src="https://iili.io/f858IxR.jpg">
+</div>
+
+<button onclick="move()">Move Closer 💕</button>
+</div>
+
+<script>
+let step=0;
+
+function showPage(id){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+}
+
+function unlock(){
+const v=document.getElementById("pass").value.trim();
+if(v==="14-01"){
+showPage("page1");
+music.play();
+}else{
+msg.innerText="Hint: January ka sabse special din 😉";
+}
+}
+
+function move(){
+step++;
+boy.style.transform=`translateX(${step*22}px)`;
+girl.style.transform=`translateX(-${step*22}px)`;
+
+boy.classList.add("glow");
+girl.classList.add("glow");
+
+if(step>=4){
+celebrate();
+setTimeout(finalMessage,1500);
+}
+}
+
+function celebrate(){
+for(let i=0;i<130;i++){
+let c=document.createElement("div");
+c.className="confetti";
+c.style.left=Math.random()*100+"vw";
+c.style.background=`hsl(${Math.random()*360},100%,70%)`;
+c.style.animationDuration=(Math.random()*2+2)+"s";
+document.body.appendChild(c);
+setTimeout(()=>c.remove(),4000);
+}
+
+for(let i=0;i<12;i++){
+let f=document.createElement("div");
+f.className="firework";
+f.innerHTML="🎆";
+f.style.left=Math.random()*100+"vw";
+f.style.top=Math.random()*60+"vh";
+document.body.appendChild(f);
+setTimeout(()=>f.remove(),1500);
+}
+}
+
+function finalMessage(){
+document.getElementById("page4").innerHTML=
+`<h1>🎉 Happy Birthday My Queen 👑❤️</h1>
+<p>
+Jab tum mere paas hoti ho,  
+toh duniya khud celebrate karti hai 💖<br><br>
+I love you Rasmalai 🥹
+</p>`;
+}
+</script>
+
+</body>
+</html>
